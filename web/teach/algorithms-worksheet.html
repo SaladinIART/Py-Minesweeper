@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaultField: Algorithms lab. Worksheet</title>
+<style>
+@page { size: A4; margin: 15mm; }
+body { font: 11pt/1.4 system-ui, "Segoe UI", sans-serif; color: #000; background: #fff; max-width: 180mm; margin: 8mm auto; padding: 0 4mm; }
+h1 { font-size: 18pt; margin: 0 0 3mm; } h2 { font-size: 13pt; margin: 6mm 0 2mm; }
+section { break-inside: avoid; }
+table { border-collapse: collapse; } th, td { border: 1px solid #444; padding: 1.5mm 2.5mm; text-align: left; vertical-align: top; }
+.grid { margin: 2mm 0; } .grid td, .grid th { width: 9mm; height: 9mm; padding: 0; text-align: center; font-weight: 700; }
+.grid th { border: 0; font-weight: 400; font-size: 8pt; } .grid .h { background: #d6d6d6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.line { border-bottom: 1px solid #444; height: 8mm; } .who { display: flex; gap: 6mm; flex-wrap: wrap; } .who span { flex: 1 1 40mm; border-bottom: 1px solid #444; }
+.small { font-size: 9pt; } pre { border: 1px solid #888; padding: 2mm; }
+</style>
+</head>
+<body>
+<h1>FaultField: Algorithms lab. Worksheet</h1>
+<p class="who"><span>Name: </span><span>Class: </span><span>Date: </span></p>
+<section><h2>1</h2><p>Without a computer: what does this print? Then explain in one sentence.</p><pre>cells = [(0, 0)]
+seen = {(0, 0)}
+strip = [0, 0, 1, 0]
+while cells:
+    r, c = cells.pop()
+    if strip[c] == 0 and c + 1 &lt; 4 and (0, c + 1) not in seen:
+        seen.add((0, c + 1))
+        cells.append((0, c + 1))
+print(len(seen))</pre>
+<div class="line"></div><div class="line"></div>
+</section>
+<section><h2>2</h2><p>Without a computer: what does this print? Then explain in one sentence.</p><pre>a = {1, 2}
+b = {1, 2, 3}
+left_a, left_b = 1, 2
+if left_b - left_a == len(b - a):
+    print(&#x27;faulty&#x27;, b - a)
+else:
+    print(&#x27;not proven&#x27;)</pre>
+<div class="line"></div><div class="line"></div>
+</section>
+<section><h2>3</h2><p>Without a computer: what does this print? Then explain in one sentence.</p><pre>from itertools import combinations
+fits = [x for x in combinations(&#x27;ABC&#x27;, 2) if &#x27;A&#x27; in x]
+print(len(fits))</pre>
+<div class="line"></div><div class="line"></div>
+</section>
+<section><h2>4</h2><p>Without a computer: what does this print? Then explain in one sentence.</p><pre>def depth(n):
+    return 1 if n == 0 else 1 + depth(n - 1)
+print(depth(5))</pre>
+<div class="line"></div><div class="line"></div>
+</section>
+<section><h2>Reflect</h2>
+<p>Level 7 lists every layout. How many are there for 10 faults in 50 stations, roughly? What does that tell you?</p><div class="line"></div><div class="line"></div>
+<p>Why did the probability bot still lose some boards?</p><div class="line"></div><div class="line"></div>
+<p>Which of your tests found a mistake you hadn&#x27;t expected?</p><div class="line"></div><div class="line"></div>
+</section>
+</body>
+</html>

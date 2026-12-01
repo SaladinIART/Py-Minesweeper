@@ -1,0 +1,8 @@
+FaultField
+Copyright 2025-2026 SaladinIART. Licensed under the Apache License 2.0 (see LICENSE).
+
+The built site also contains, unchanged:
+
+- Pyodide 314.0.8, Mozilla Public License 2.0, https://github.com/pyodide/pyodide
+- CPython and its standard library, Python Software Foundation License,
+  https://docs.python.org/3/license.html
