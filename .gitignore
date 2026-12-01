@@ -162,3 +162,4 @@ cython_debug/
 # FaultField generated files
 web/vendor/
 web/engine.zip
+web/bot.zip
