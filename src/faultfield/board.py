@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 
+from .grid import neighbours
 from .rng import SplitMix64, seed_number
 
 MAX_SIDE = 100
@@ -11,17 +12,6 @@ def _whole(value, name, low, high):
     if type(value) is not int or not low <= value <= high:
         raise ValueError(f"{name} must be a whole number from {low} to {high}")
     return value
-
-
-def neighbours(rows, cols, cell):
-    """The up to 8 cells that touch this one."""
-    r, c = cell
-    return [
-        (nr, nc)
-        for nr in range(max(0, r - 1), min(rows, r + 2))
-        for nc in range(max(0, c - 1), min(cols, c + 2))
-        if (nr, nc) != cell
-    ]
 
 
 @dataclass(frozen=True)

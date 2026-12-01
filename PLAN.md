@@ -73,8 +73,11 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
   - Expert boards finish within an agreed time, or report "too large"
 - Recommended model: opus-5-5 high
 - Token estimate: ~90k (approximate)
-- Status: todo
-- Model used: —
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - Matches brute force on 2,000 random boards.
+  - Limit agreed: 2 s on the development PC. Pyodide under Node: 1,164 natural Expert positions, slowest 0.75 s, none refused; scattered openings up to 1.6 s, some refused as too large.
 
 ### CP-4: Deduction engine
 - Goal: Find certain moves and explain them in plain steps.
@@ -83,8 +86,11 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
   - Each move names the sensors it used
 - Recommended model: opus-5-5 medium
 - Token estimate: ~70k (approximate)
-- Status: todo
-- Model used: —
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - On 1,500 random boards every certain move has exact probability 0 or 1, and none is missed.
+  - Rules: single, pair, total, cases. The sensors named by a step are tested to be enough on their own.
 
 ### CP-5: Web shell and free play
 - Goal: A playable grid on phone and PC.
