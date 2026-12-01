@@ -7,6 +7,8 @@ from pathlib import Path
 import pytest
 
 from faultfield import api, tasks
+from faultfield.game import Game
+from faultfield.labs import LOGIC_LEVELS, logic_config
 from faultfield.museum import EXHIBITS, run_exhibit
 from faultfield.tasks import TASKS, run_task
 
@@ -43,8 +45,8 @@ def test_bug_fails_and_fix_passes(name):
 def test_museum_has_enough_exhibits_and_real_sources():
     assert len(EXHIBITS) >= 6
     for e in EXHIBITS.values():
-        file, line = e["legacy"]
-        assert line in (ROOT / "legacy" / file).read_text()
+        file, text, line = e["legacy"]
+        assert text in (ROOT / "legacy" / file).read_text().splitlines()[line - 1]
 
 
 def test_deleting_everything_does_not_pass():
@@ -83,3 +85,20 @@ def test_api_reports_errors_as_data():
     assert call("game_move", state["save"], "inspect", [99, 0])["ok"] is False
     assert call("chances", state["view"], 10)["ok"]
     assert call("show", "logic", "bad code!", "class")["ok"] is False
+
+
+@pytest.mark.parametrize("item", list(LOGIC_LEVELS))
+def test_hints_alone_finish_every_logic_level(item):
+    """Following each hint (open what is safe, flag what is faulty) always reaches a win."""
+    state = api.game_state(Game(logic_config("X", item)))
+    for _ in range(200):
+        if state["status"] != "playing":
+            break
+        step = api.hint(state["save"])
+        for cell in step["safe"]:
+            if state["status"] == "playing":
+                state = api.game_move(state["save"], "inspect", cell)
+        for cell in step["faulty"]:
+            if state["status"] == "playing" and state["view"][cell[0]][cell[1]] is None:
+                state = api.game_move(state["save"], "flag", cell)
+    assert state["status"] == "won"

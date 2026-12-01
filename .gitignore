@@ -163,3 +163,4 @@ cython_debug/
 web/vendor/
 web/engine.zip
 web/bot.zip
+site/

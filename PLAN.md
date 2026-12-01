@@ -100,8 +100,11 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
   - Works offline after the first load
 - Recommended model: sonnet-5-5 high
 - Token estimate: ~110k (approximate)
-- Status: todo
-- Model used: —
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - Checked in the Browser pane at 518 and 375 px, light and dark: no sideways scroll on 13 pages. One page clock, stopped on leaving (legacy timer bug).
+  - Offline copy built by tools/build_site.py.
 
 ### CP-6: Lab framework
 - Goal: Levels, class links, progress and result files.
@@ -110,8 +113,10 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
   - A result file saves and replays, and all text comes from the language file
 - Recommended model: sonnet-5-5 high
 - Token estimate: ~90k (approximate)
-- Status: todo
-- Model used: —
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - Same class code gives the same boards (tested); result file replays; text test stops words being typed into code.
 
 ### CP-7: Logic lab
 - Goal: A full 2-hour lab on deduction.
@@ -121,8 +126,10 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
   - Includes a truth table and ladder interlock comparison
 - Recommended model: sonnet-5-5 high
 - Token estimate: ~80k (approximate)
-- Status: todo
-- Model used: —
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - 8 levels, each tested to need the rule it teaches and no guess; hints alone finish every level.
 
 ### CP-8: Prediction lab
 - Goal: Students commit a probability and are scored.
@@ -131,8 +138,10 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
   - At least 2 levels where the intuitive guess is wrong
 - Recommended model: opus-5-5 medium
 - Token estimate: ~90k (approximate)
-- Status: todo
-- Model used: —
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - Brier and calibration match hand-worked values; levels 4 and 6 (and others) beat the shortcut by at least 10 points; outcomes tested fair.
 
 ### CP-9: Noisy sensor engine
 - Goal: Exact Bayesian updates for noisy and stuck sensors.
@@ -141,8 +150,10 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
   - Predicted and simulated fault rates agree within sampling error
 - Recommended model: opus-5-5 high
 - Token estimate: ~80k (approximate)
-- Status: todo
-- Model used: —
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - Matches brute force on 300 plants; zero noise matches CP-3 on 300 boards; 1,500 simulated plants agree within sampling error.
 
 ### CP-10: Noisy sensor lab
 - Goal: A full 2-hour lab on noise, bias and false alarms.
@@ -151,8 +162,10 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
   - One level where repeating a reading doesn't help
 - Recommended model: opus-5-5 medium
 - Token estimate: ~90k (approximate)
-- Status: todo
-- Model used: —
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - Level 7 (stuck sensor): 17/44 before and after repeats, tested.
 
 ### CP-11: Algorithms lab
 - Goal: Students write and grade a solver bot in the browser.
@@ -162,8 +175,11 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
   - A bot can't read hidden faults through the provided view
 - Recommended model: opus-5-5 medium
 - Token estimate: ~100k (approximate)
-- Status: todo
-- Model used: —
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - Endless loop stopped and page recovered in the browser. The bot worker gets bot.zip only (no boards, seeds or marking).
+  - Limit: code runs on the student's own device, so a determined student can still cheat (fetch engine.zip, or fake a pass).
 
 ### CP-12: Bug museum
 - Goal: Turn the legacy bugs into debugging exercises.
@@ -172,8 +188,10 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
   - Each links to the original legacy line
 - Recommended model: sonnet-5-5 medium
 - Token estimate: ~80k (approximate)
-- Status: todo
-- Model used: —
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - 8 exhibits; buggy code fails and the fix passes; each links to a fixed commit on GitHub.
 
 ### CP-13: Teacher page
 - Goal: Class links, results table and CSV.

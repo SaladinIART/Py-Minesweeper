@@ -4,7 +4,7 @@ import json
 
 from . import labs, results
 from .board import Config
-from .deduce import next_hint
+from .deduce import each_deduction
 from .game import LOST, WON, Game
 from .probability import TooLarge, as_number, fault_probabilities
 
@@ -35,9 +35,17 @@ def game_move(save, kind, cell):
 
 
 def hint(save):
+    """The easiest step that tells the player something new.
+
+    A step whose faults are all flagged already is skipped, so hints move on.
+    """
     game = Game.load(save)
-    step = next_hint(game.view(), game.config.faults) if game.status == "playing" else None
-    return step and step.as_data()
+    if game.status != "playing":
+        return None
+    for step in each_deduction(game.view(), game.config.faults):
+        if step.safe or not game.flags.issuperset(step.faulty):
+            return step.as_data()
+    return None
 
 
 def move_is_proven(save, cell):

@@ -1,6 +1,6 @@
 """Local dev server: correct file types, gzip, and an optional slow link shared by all requests.
 
-python tools/serve.py [--port 8780] [--mbps 5] [--no-gzip]
+python tools/serve.py [--port 8780] [--mbps 5] [--no-gzip] [--dir web]
 """
 
 import argparse
@@ -11,13 +11,15 @@ from functools import lru_cache
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-WEB = (Path(__file__).parents[1] / "web").resolve()
+ROOT = Path(__file__).parents[1]
+WEB = (ROOT / "web").resolve()
 TYPES = {
     ".html": "text/html; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
     ".mjs": "text/javascript; charset=utf-8",
     ".css": "text/css; charset=utf-8",
     ".json": "application/json",
+    ".svg": "image/svg+xml",
     ".wasm": "application/wasm",
     ".zip": "application/zip",
 }
@@ -63,6 +65,9 @@ class Handler(SimpleHTTPRequestHandler):
         else:
             self.wfile.write(body)
 
+    def do_HEAD(self):
+        self.send_error(405)
+
     def log_message(self, *args):
         pass
 
@@ -72,7 +77,9 @@ if __name__ == "__main__":
     ap.add_argument("--port", type=int, default=8780)
     ap.add_argument("--mbps", type=float, default=0)
     ap.add_argument("--no-gzip", action="store_true")
+    ap.add_argument("--dir", default="web")
     a = ap.parse_args()
+    WEB = (ROOT / a.dir).resolve()
     OPTIONS.mbps, OPTIONS.gzip = a.mbps, not a.no_gzip
     server = ThreadingHTTPServer(
         ("127.0.0.1", a.port), lambda *x: Handler(*x, directory=str(WEB))

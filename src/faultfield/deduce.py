@@ -13,7 +13,7 @@ Rules, easiest first:
 from dataclasses import dataclass
 
 from .grid import hidden_cells, sensors_in
-from .probability import Impossible, TooLarge, fault_probabilities, solve
+from .probability import TooLarge, fault_probabilities, solve
 
 RULES = ("single", "pair", "total", "cases")
 
@@ -33,17 +33,18 @@ class Step:
 
 
 def deductions(view, faults, known=(), rules=RULES):
-    """Return every Step for this view, easiest first, each adding something new.
+    """Every Step for this view, easiest first, each adding something new."""
+    return list(each_deduction(view, faults, known, rules))
+
+
+def each_deduction(view, faults, known=(), rules=RULES):
+    """Like ``deductions``, but only works out the next step when asked.
 
     ``known`` is faults already proven. Later steps may rely on earlier ones.
     """
     facts = {cell: True for cell in known}
-    steps = []
-    while True:
-        step = _next_step(view, faults, facts, rules)
-        if step is None:
-            return steps
-        steps.append(step)
+    while (step := _next_step(view, faults, facts, rules)) is not None:
+        yield step
         facts.update(dict.fromkeys(step.safe, False))
         facts.update(dict.fromkeys(step.faulty, True))
 
@@ -106,24 +107,26 @@ def _cases(view, faults, facts):
     hidden = hidden_cells(view)
 
     def settles(chosen, use_total):
-        # Without the total, every number of faults is allowed, so ask about each.
-        counts = [faults] if use_total else range(len(hidden) + 1)
-        seen = set()
-        for count in counts:
-            try:
-                p = solve(hidden, [(c, {r: 1}) for _, r, c in chosen], count)[cell]
-            except Impossible:
-                continue
-            seen.add(p)
-            if seen != {chances[cell]}:
-                return False
-        return bool(seen)
+        seen = [(c, {r: 1}) for _, r, c in chosen]
+        try:
+            return solve(hidden, seen, faults if use_total else None).get(cell) == chances[cell]
+        except TooLarge:
+            return False
 
-    # Keep only what the proof needs, so the student sees a short list of sensors.
-    near = sorted(sensors, key=lambda s: -max(abs(s[0][0] - cell[0]), abs(s[0][1] - cell[1])))
-    use_total = not settles(near, False)
-    needed = list(near)
-    for sensor in near:
+    def distance(sensor):
+        return max(abs(sensor[0][0] - cell[0]), abs(sensor[0][1] - cell[1]))
+
+    # Start from the sensors close by, then drop each one the proof doesn't need, so the
+    # student sees a short list.
+    use_total = not settles(sensors, False)
+    for reach in range(1, max(len(view), len(view[0])) + 1):
+        needed = [s for s in sensors if distance(s) <= reach]
+        if settles(needed, use_total):
+            break
+    else:
+        needed = sensors
+    trim = sorted(needed, key=distance, reverse=True) if len(needed) <= 16 else []
+    for sensor in trim:  # with more sensors this takes seconds, and no one reads the list
         fewer = [s for s in needed if s is not sensor]
         if settles(fewer, use_total):
             needed = fewer

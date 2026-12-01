@@ -40,7 +40,8 @@ def solve(hidden, sensors, faults, work_limit=WORK_LIMIT):
     """Exact probability of a fault in each hidden cell.
 
     ``sensors`` is a list of (set of hidden cells touched, factor). ``faults`` is the
-    number of faults among all hidden cells.
+    number of faults among all hidden cells. None means any number, with every layout
+    counted once; then cells that no sensor touches are left out of the answer.
     """
     constant = [f for cells, f in sensors if not cells]
     sensors = [(cells, f) for cells, f in sensors if cells]
@@ -134,7 +135,7 @@ def _count_component(names, boxes, factors, faults, budget):
         layer, out = {}, []
         for state, poly in forward[i].items():
             before = dict(zip(active, state))
-            for k in range(min(size, faults) + 1):
+            for k in range((size if faults is None else min(size, faults)) + 1):
                 budget[0] -= 1 + len(poly)
                 if budget[0] < 0:
                     raise TooLarge("this position is too large for an exact answer")
@@ -203,10 +204,15 @@ def _combine(parts, boxes, free, faults):
     after.reverse()
 
     def ways_free(n):
+        if faults is None:
+            return 1
         return comb(len(free), n) if 0 <= n <= len(free) else 0
 
+    def left(n):
+        return None if faults is None else faults - n
+
     everything = before[-1]
-    total = sum(w * ways_free(faults - n) for n, w in everything.items())
+    total = sum(w * ways_free(left(n)) for n, w in everything.items())
     if not total:
         raise Impossible("the readings don't fit any layout")
 
@@ -215,12 +221,12 @@ def _combine(parts, boxes, free, faults):
         others = _times(before[i], after[i + 1])
         rest = {}  # faults inside this component -> weight of everything outside it
         for n in {n for poly in per_box.values() for n in poly}:
-            rest[n] = sum(w * ways_free(faults - n - m) for m, w in others.items())
+            rest[n] = sum(w * ways_free(left(n + m)) for m, w in others.items())
         for box, poly in per_box.items():
             p = Fraction(sum(w * rest[n] for n, w in poly.items()), total)
             for cell in boxes[box]:
                 result[cell] = p
-    if free:
+    if free and faults is not None:
         hits = sum(w * ways_free(faults - n) * (faults - n) for n, w in everything.items())
         p = Fraction(hits, total * len(free))
         result.update((cell, p) for cell in free)

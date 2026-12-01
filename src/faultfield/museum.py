@@ -10,11 +10,11 @@ import io
 
 from .tasks import explain
 
-V1, V11, V12 = "py_minesweeper_v.1.py", "py_minesweeper_v.1.1.py", "py_minesweeper_v.1.2.py"
+V11, V12 = "py_minesweeper_v.1.1.py", "py_minesweeper_v.1.2.py"
 
 EXHIBITS = {
     "recursion": {
-        "legacy": (V12, "def reveal_adjacent_cells"),
+        "legacy": (V12, "def reveal_adjacent_cells", 98),
         "buggy": '''def reveal(board, opened, r, c):
     """Open a cell; a 0 opens its neighbours."""
     if (r, c) in opened:
@@ -43,7 +43,7 @@ EXHIBITS = {
 ''',
     },
     "first-click": {
-        "legacy": (V12, "def place_mines"),
+        "legacy": (V12, "def place_mines", 47),
         "buggy": '''import random
 
 def place_mines(rows, cols, mines, first):
@@ -59,7 +59,7 @@ def place_mines(rows, cols, mines, first):
 ''',
     },
     "flag": {
-        "legacy": (V12, "def reveal_cell"),
+        "legacy": (V12, "def reveal_cell", 78),
         "buggy": '''def reveal_cell(game, r, c):
     """game has sets: opened, flags, mines. Return True if the cell was opened."""
     if game.game_over or (r, c) in game.opened:
@@ -79,7 +79,7 @@ def place_mines(rows, cols, mines, first):
 ''',
     },
     "timer": {
-        "legacy": (V12, "def update_timer"),
+        "legacy": (V12, "def update_timer", 157),
         "buggy": '''class Game:
     """root.after(ms, f) calls f once, ms later. root.after_cancel(id) stops it."""
 
@@ -119,7 +119,7 @@ def place_mines(rows, cols, mines, first):
 ''',
     },
     "frozen": {
-        "legacy": (V12, "def change_difficulty"),
+        "legacy": (V12, "def change_difficulty", 149),
         "buggy": '''class Game:
     sizes = {"Beginner": (9, 9, 10), "Expert": (30, 16, 99)}
 
@@ -149,7 +149,7 @@ def place_mines(rows, cols, mines, first):
 ''',
     },
     "save": {
-        "legacy": (V11, "def save_game"),
+        "legacy": (V11, "def save_game", 155),
         "buggy": '''def save_game(game):
     """game is a dict with board, opened (a set of cells) and texts (what cells show)."""
     return {"board": game["board"], "buttons": game["texts"]}
@@ -168,7 +168,7 @@ def load_game(state):
 ''',
     },
     "size": {
-        "legacy": (V11, "def load_game"),
+        "legacy": (V11, "def load_game", 166),
         "buggy": '''def load_buttons(state, rows=9, cols=9):
     """Return the saved button texts as a list of rows."""
     out = []
@@ -181,7 +181,7 @@ def load_game(state):
 ''',
     },
     "restart": {
-        "legacy": (V12, "def restart_game"),
+        "legacy": (V12, "def restart_game", 141),
         "buggy": '''def main():
     return Game()
 
