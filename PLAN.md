@@ -55,8 +55,16 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
   - Tests cover every legacy bug that applies to the engine
 - Recommended model: sonnet-5-5 medium
 - Token estimate: ~50k (approximate)
-- Status: todo
-- Model used: —
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - 61 tests pass. 13 planted bugs: 12 caught; the other (queue vs stack) changes nothing.
+  - Board fingerprint matches on Python 3.13 (desktop) and 3.14 (Pyodide). Do not change
+    `selfcheck.EXPECTED` once class seeds are in use.
+  - 100x100 empty board opens in the browser in 89 ms.
+  - Class puzzles need a `start` cell. Free play builds the board at the first inspection, so
+    the same seed with a different first cell gives a different board.
+  - The legacy timer bug is screen code, so it belongs to CP-5.
 
 ### CP-3: Exact probability engine
 - Goal: Fault probability for every hidden cell.

@@ -1,24 +1,14 @@
+"""The engine reads the same numbers as the owner's three original scripts."""
+
 import random
 import runpy
 from pathlib import Path
 
 import pytest
 
-from faultfield.spike import neighbour_counts
+from faultfield.board import Board
 
 LEGACY = sorted((Path(__file__).parents[1] / "legacy").glob("*.py"))
-
-
-def test_known_board():
-    assert neighbour_counts([[1, 0, 0], [0, 0, 0], [0, 0, 1]]) == [
-        [-1, 1, 0],
-        [1, 2, 1],
-        [0, 1, -1],
-    ]
-
-
-def test_empty_board():
-    assert neighbour_counts([]) == []
 
 
 def test_legacy_found():
@@ -32,9 +22,13 @@ def test_matches_legacy(path):
     rng = random.Random(1)
     for _ in range(50):
         rows, cols = rng.randint(1, 12), rng.randint(1, 12)
-        grid = [[rng.random() < 0.2 for _ in range(cols)] for _ in range(rows)]
+        faults = {(r, c) for r in range(rows) for c in range(cols) if rng.random() < 0.2}
         old = cls.__new__(cls)  # skip the window
         old.rows, old.cols = rows, cols
-        old.board = [[-1 if x else 0 for x in row] for row in grid]
+        old.board = [[-1 if (r, c) in faults else 0 for c in range(cols)] for r in range(rows)]
         old.calculate_numbers()
-        assert neighbour_counts(grid) == old.board
+        board = Board(rows, cols, frozenset(faults))
+        assert old.board == [
+            [-1 if (r, c) in faults else board.reading((r, c)) for c in range(cols)]
+            for r in range(rows)
+        ]
