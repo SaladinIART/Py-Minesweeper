@@ -316,3 +316,14 @@ def test_student_name_rules():
     for name in ("", "   ", "x" * 61):
         with pytest.raises(ValueError):
             good_file(name)
+
+
+def test_huge_or_endless_saves_are_refused_quickly():
+    import time
+
+    good = solved_logic("X", "1")
+    start = time.perf_counter()
+    for change in ({"rows": 100, "cols": 100}, {"moves": [["flag", 0, 0]] * 5000}):
+        with pytest.raises(ValueError):
+            mark("logic", "X", "1", {"save": {**good["save"], **change}})
+    assert time.perf_counter() - start < 1

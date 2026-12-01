@@ -70,7 +70,7 @@ button.primary { background: var(--accent); color: var(--accent-ink); border-col
 .cell.mark-used { background: var(--used); border: 2px dashed var(--ink); }
 .cell.mark-safe { background: var(--safe); border: 2px solid var(--good); color: var(--good); }
 .cell.mark-faulty { background: var(--bad-bg); border: 2px solid var(--bad); color: var(--bad); }
-.cell.mark-target { border: 3px solid var(--accent); color: var(--accent); }
+.cell.mark-target { border: 3px solid var(--accent); color: var(--ink); }
 .cell:focus-visible { position: relative; z-index: 1; }
 .stages { display: flex; flex-wrap: wrap; gap: .3rem; margin: .6rem 0 1rem; padding: 0; list-style: none; }
 .stages a { display: block; padding: .35rem .6rem; border: 1px solid var(--line); background: var(--panel); text-decoration: none; }

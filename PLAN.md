@@ -200,8 +200,11 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
   - Script and CSV-formula injection tests pass
 - Recommended model: sonnet-5-5 high
 - Token estimate: ~80k (approximate)
-- Status: todo
-- Model used: —
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - 30 files loaded in the browser; edited, wrong-score and broken files flagged; HTML and formula names shown as text. 30 full logic files check in 4.5 s on desktop Python.
+  - Oversized boards and more than 1,000 moves are refused before replay.
 
 ### CP-14: Teaching pack
 - Goal: Worksheets, answer keys, lesson plans and glossary.
@@ -210,8 +213,10 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
   - About 40 BM terms, marked as needing owner review
 - Recommended model: sonnet-5-5 high
 - Token estimate: ~100k (approximate)
-- Status: todo
-- Model used: —
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - 12 A4 pages (checked as PDF: 1 to 4 pages each, A4). Keys come from the engine; a test fails if they go stale. 42 glossary terms: BM is a draft and needs the owner's review.
 
 ### CP-15: Release preparation
 - Goal: Ready for the owner to merge and publish.
@@ -220,8 +225,11 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
   - Pages workflow is prepared but not enabled
 - Recommended model: sonnet-5-5 medium (haiku-5-5 for lint)
 - Token estimate: ~70k (approximate)
-- Status: todo
-- Model used: —
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - 264 tests pass. Offline reload with the server off, keyboard play and contrast checked. README, NOTICE and a hand-started Pages workflow are ready; Pages is not enabled and nothing is pushed.
+  - Not tested: a real phone, a screen reader, Firefox or Safari, the GitHub workflow, whether GitHub Pages compresses .wasm, and use with real students.
 
 ## Model and token summary (approximate)
 

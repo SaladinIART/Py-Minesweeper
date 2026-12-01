@@ -17,6 +17,7 @@ from .noisy import Plant
 from .probability import as_number, fault_probabilities
 from .rng import SplitMix64, seed_number
 
+MAX_MOVES = 1000
 ITEMS = ("1", "2", "3", "4", "5", "6", "7", "8", "class")
 LABS = ("logic", "prediction", "noisy", "algorithms")
 
@@ -73,9 +74,14 @@ def logic_config(code, item):
 
 def mark_logic(code, item, attempt):
     """100 for a win using only proven moves; less for guesses, hints and retries."""
-    game = Game.load(attempt["save"])
-    if game.config != logic_config(code, item):
+    save, config = attempt["save"], logic_config(code, item)
+    # Check the board and the number of moves before replaying anything.
+    claimed = Config(*(save[k] for k in ("rows", "cols", "faults", "seed", "start")))
+    if claimed != config:
         raise ValueError("this is not the board for this level")
+    if len(save["moves"]) > MAX_MOVES:
+        raise ValueError("too many moves")
+    game = Game.load(save)
     hints, tries = attempt.get("hints", 0), attempt.get("tries", 1)
     if type(hints) is not int or type(tries) is not int or hints < 0 or tries < 1:
         raise ValueError("hints and tries must be whole numbers")

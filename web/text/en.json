@@ -72,7 +72,7 @@
       "1": ["One sensor, one fault."], "2": ["Some stations are touched by a sensor and some aren't."], "3": ["One sensor at the edge of the floor."], "4": ["Two sensors share a station."], "5": ["The same strip with more faults. What changes?"], "6": ["Is a station no sensor touches safer? Count before you answer."], "7": ["Two sensors with stations in common."], "8": ["Three sensors. Estimate first, then refine."],
       "class": ["Every certain move has been made. Predict the ten marked stations."]
     },
-    "facts": "{n} faults are in the hidden stations.", "ask": "Chance of a fault in each marked station", "score": "{points} points. Brier score {brier}.", "scoreHelp": "Points compare your answer with the exact chance: 100 for exact, 0 for 50 percentage points out on average. The shortcut column is reading ÷ hidden neighbours.",
+    "facts": "Faults in the hidden stations: {n}.", "ask": "Chance of a fault in each marked station", "score": "{points} points. Brier score {brier}.", "scoreHelp": "Points compare your answer with the exact chance: 100 for exact, 0 for 50 percentage points out on average. The shortcut column is reading ÷ hidden neighbours.",
     "fault": "✖ fault", "healthy": "healthy", "col": {"cell": "Station", "you": "You", "exact": "Exact", "shortcut": "Shortcut", "really": "Really"},
     "reflect": ["Find a level where the shortcut was wrong. Explain in two sentences why.", "Are you overconfident or underconfident? Use the chart.", "A station has a 30% chance of a fault and turned out faulty. Was 30% wrong?"],
     "plan": {"goal": "Students estimate probabilities, compare with exact values and judge their own calibration.", "before": "Fractions, percentages, simple combinations such as C(7, 2).", "watch": ["Using reading ÷ neighbours everywhere.", "Judging a forecast by one outcome.", "Forgetting the faults that no sensor touches."], "link": "Conditional probability, combinations, risk assessment, condition monitoring."}
@@ -90,7 +90,7 @@
       "1": ["A perfect sensor, to start."], "2": ["One alarm, and a rare fault."], "3": ["You may read again, up to 3 times. Tap the sensor."], "4": ["Two sensors share a station. Is agreement worth more than a repeat?"], "5": ["Two sensors touch exactly the same stations and disagree."], "6": ["Five sensors, one fault, two alarms. At least one alarm is false."], "7": ["No noise, but the sensor may be stuck. Does reading again help?"], "8": ["Noise and stuck sensors together. Spend your repeats well."],
       "class": ["Same plant and same readings for the whole class. Compare how you spent your repeats."]
     },
-    "facts": "{n} faults. Each reading is off by 1 with chance {noise}. Each sensor is stuck with chance {stuck}. Repeats left: {left}.", "log": "Readings so far", "readAgain": "{cell} now reads {value}.", "noBudget": "No repeats left.",
+    "facts": "Faults in the hidden stations: {n}. Each reading is off by 1 with chance {noise}. Each sensor is stuck with chance {stuck}. Repeats left: {left}.", "log": "Readings so far", "readAgain": "{cell} now reads {value}.", "noBudget": "No repeats left.",
     "reflect": ["Level 2: why isn't the chance 90%?", "Compare levels 3 and 7. When does reading again help?", "Name a sensor at work that can get stuck. How would you notice?"],
     "plan": {"goal": "Students update a belief with unreliable readings, and tell noise from a stuck sensor.", "before": "The Prediction lab, or percentages and simple odds.", "watch": ["Ignoring how rare the fault is.", "Believing that repeating always helps.", "Treating two sensors as two repeats."], "link": "Bayes' rule, false alarms, sensor validation, redundancy."}
   },
@@ -137,9 +137,9 @@
     "name": "Name", "class": "Class", "date": "Date", "reason": "Reason", "answer": "Answer", "plan": "Lesson plan", "worksheet": "Worksheet", "key": "Answer key", "goal": "Goal", "before": "Students need first", "watch": "Watch for", "link": "Links to", "time": "Two hours, or two halves of one hour", "print": "Print at 100% on A4.", "reflect": "Reflect",
     "half": "Half {n}", "stages": [["10 min", "Why", "Read the story together. Ask for first ideas before explaining."], ["20 min", "Worked examples", "Show one step at a time. Ask what comes next."], ["10 min", "Commit first", "Everyone commits an answer before anyone sees it."], ["20 min", "Levels 1 to 4", "Students work alone or in pairs."], ["20 min", "Levels 5 to 8", "Fast students explain a move to a neighbour."], ["25 min", "Class puzzle", "Same board for all. Compare methods, not only scores."], ["15 min", "Reflect", "Two sentences on paper, then save the result file."]],
     "legend": "A grey box is a hidden station. A number is a sensor reading: how many of the stations touching it, also diagonally, are faulty.",
-    "askLogic": "Write H (healthy) or F (faulty) in every station you can prove. Leave the others empty. Give the sensors you used for one of them.",
-    "askPrediction": "{n} faults are hidden. Find the chance of a fault in each marked station (A, B, …) as a fraction. Show your counting.",
-    "askNoisy": "{n} faults are hidden. Each reading is off by 1 with chance {noise}; each sensor is stuck with chance {stuck}. Readings are shown. Find the chance of a fault in each marked station.",
+    "askLogic": "Faults hidden: {n}. Write H (healthy) or F (faulty) in every station you can prove. Leave the others empty. Give the sensors you used for one of them.",
+    "askPrediction": "Faults hidden: {n}. Find the chance of a fault in each marked station (A, B, …) as a fraction. Show your counting.",
+    "askNoisy": "Faults hidden: {n}. Each reading is off by 1 with chance {noise}; each sensor is stuck with chance {stuck}. Readings are shown. Find the chance of a fault in each marked station.",
     "askCode": "Without a computer: what does this print? Then explain in one sentence.", "proved": "Healthy: {safe}. Faulty: {faulty}.", "nothing": "none"
   },
   "glossary": {

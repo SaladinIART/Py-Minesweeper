@@ -74,12 +74,12 @@ def percent(p):
 def logic_questions():
     for number, item in enumerate(("1", "3", "4", "7"), 1):
         game = Game(labs.logic_config("PRACTICE", item))
-        steps = deductions(game.view(), game.config.faults, rules=("single", "pair") if item != "7" else ("single", "pair", "total", "cases"))
+        steps = deductions(game.view(), game.config.faults)
         safe = {c for s in steps for c in s.safe}
         faulty = {c for s in steps for c in s.faulty}
         marks = {**dict.fromkeys(safe, "H"), **dict.fromkeys(faulty, "F")}
         key = grid(game.view(), answers=marks) + f"<p>{esc(T['proved'].format(safe=names(safe), faulty=names(faulty)))}</p>"
-        yield number, T["askLogic"], grid(game.view()), key
+        yield number, T["askLogic"].format(n=game.config.faults), grid(game.view()), key
 
 
 def letters(targets):

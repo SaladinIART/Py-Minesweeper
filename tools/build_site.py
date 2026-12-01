@@ -29,6 +29,7 @@ def main():
         sys.exit("index.html has no <title>")
     index.write_text(flagged, encoding="utf-8", newline="\n")
     shutil.copy(ROOT / "LICENSE", SITE / "LICENSE.txt")
+    shutil.copy(ROOT / "NOTICE", SITE / "NOTICE.txt")
     files = sorted(p for p in SITE.rglob("*") if p.is_file())
     digest = hashlib.sha256()
     for p in files:
