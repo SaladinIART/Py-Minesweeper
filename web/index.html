@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaultField spike</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 1rem/1.5 system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
+  table { border-collapse: collapse; margin: 1rem 0; }
+  td { border: 1px solid; width: 3rem; height: 3rem; text-align: center; }
+</style>
+</head>
+<body>
+<h1>FaultField</h1>
+<p>CP-1 spike: Python engine in the browser.</p>
+<p id="status" role="status">Loading Python…</p>
+<table id="grid" aria-label="Sensor readings"></table>
+<pre id="detail"></pre>
+<script type="module">
+  const start = performance.now();
+  const status = document.getElementById("status");
+  const worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
+  worker.onerror = (e) => { status.textContent = "Worker failed: " + (e.message || "could not load"); };
+  worker.onmessage = ({ data }) => {
+    if (!data.ok) { status.textContent = "Failed: " + data.error; return; }
+    window.spike = { ...data, totalMs: performance.now() - start };
+    status.textContent = `Ready in ${(window.spike.totalMs / 1000).toFixed(2)} s`;
+    for (const row of data.readings) {
+      const tr = document.getElementById("grid").insertRow();
+      for (const v of row) tr.insertCell().textContent = v < 0 ? "Fault" : v;
+    }
+    document.getElementById("detail").textContent =
+      `Python ${data.python}, engine ${data.engine}\nPyodide ${data.pyodideMs.toFixed(0)} ms, engine ${data.engineMs.toFixed(0)} ms`;
+  };
+</script>
+</body>
+</html>

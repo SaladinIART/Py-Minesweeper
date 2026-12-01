@@ -1,0 +1,213 @@
+# FaultField plan
+
+Turns the original Minesweeper scripts (now in `legacy/`) into engineering study tools.
+Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and report.
+
+## Agreed decisions
+
+1. Students: polytechnic, diploma and first-year engineering.
+2. One pure-Python engine, running in the browser with Pyodide.
+3. Release 1 labs: Logic, Prediction, Noisy sensor, Algorithms + Bug museum.
+   Release 2: Inspection cost, Monte Carlo, Linear algebra. Release 3: Convolution.
+4. No accounts or server: class link, result file, Teacher page.
+5. Plant fault theme, named FaultField; classic free play kept.
+6. Simple English first; text kept in one language file for BM; English-BM glossary.
+7. 2-hour labs that split into two halves, plus paper worksheets.
+8. Local `faultfield` branch; push only with the owner's OK; everything Apache-2.0.
+
+## Technical choices
+
+- Class seeds use our own small random generator, so boards match across Python versions.
+- Probabilities are exact fractions, checked by brute force on small boards. Boards that are
+  too large say so; they are never estimated silently.
+- Noisy sensor: a reading can be off by 1 at a set rate, or the sensor can be stuck.
+- Student bots run in a separate worker that is stopped after a time limit.
+- Bug museum exhibits are small excerpts (Tkinter does not run in Pyodide) linked to `legacy/`.
+- Result files are data only: the Teacher page replays moves and escapes text.
+- Pyodide is pinned and fetched by `tools/fetch_pyodide.py`; it is not committed.
+
+## Checkpoints
+
+### CP-1: Scaffold and Pyodide spike
+- Goal: Set up the project and prove Python runs in the browser here.
+- Acceptance criteria:
+  - `faultfield` branch exists and the old scripts are in `legacy/` with history kept
+  - `PLAN.md` holds this plan, and the name check is reported
+  - A test page runs a Python function, with load size and time measured
+- Recommended model: opus-5-5 medium
+- Token estimate: ~60k (approximate)
+- Status: done (2026-12-02)
+- Model used: opus-5-5
+- Results:
+  - Pyodide 314.0.8 (Python 3.14.2). Download 13.5 MB raw, 6.4 MB with gzip (`python_stdlib.zip`
+    is already compressed). Whether the final host gzips `.wasm` is not yet checked.
+  - Desktop, one machine: no throttle 1.3-1.5 s (repeat starts) and 2.2-5.7 s (fresh page loads);
+    5 Mbps 11.7-16.1 s; 2 Mbps 27.3 s. No offline cache yet, so every visit downloads again.
+  - Not measured: a real phone, or college Wi-Fi with a whole class loading at once.
+  - Name check: free on PyPI and npm (2026-12-02); one unrelated GitHub repo "FaultfieldApp";
+    one web search found no product or trademark called FaultField. Not a legal trademark search.
+
+### CP-2: Core engine
+- Goal: Board, seeds and rules with no screen code.
+- Acceptance criteria:
+  - Same seed gives the same board, and the first inspection is safe
+  - A 100×100 empty board opens without recursion
+  - Tests cover every legacy bug that applies to the engine
+- Recommended model: sonnet-5-5 medium
+- Token estimate: ~50k (approximate)
+- Status: todo
+- Model used: —
+
+### CP-3: Exact probability engine
+- Goal: Fault probability for every hidden cell.
+- Acceptance criteria:
+  - Matches brute force on at least 500 small random boards
+  - Expert boards finish within an agreed time, or report "too large"
+- Recommended model: opus-5-5 high
+- Token estimate: ~90k (approximate)
+- Status: todo
+- Model used: —
+
+### CP-4: Deduction engine
+- Goal: Find certain moves and explain them in plain steps.
+- Acceptance criteria:
+  - Every "certain" move has probability 0 or 1 in CP-3
+  - Each move names the sensors it used
+- Recommended model: opus-5-5 medium
+- Token estimate: ~70k (approximate)
+- Status: todo
+- Model used: —
+
+### CP-5: Web shell and free play
+- Goal: A playable grid on phone and PC.
+- Acceptance criteria:
+  - Works by mouse, touch and keyboard, in light and dark
+  - Faults are shown by shape and text, not colour alone
+  - Works offline after the first load
+- Recommended model: sonnet-5-5 high
+- Token estimate: ~110k (approximate)
+- Status: todo
+- Model used: —
+
+### CP-6: Lab framework
+- Goal: Levels, class links, progress and result files.
+- Acceptance criteria:
+  - A class link opens the same board on two devices
+  - A result file saves and replays, and all text comes from the language file
+- Recommended model: sonnet-5-5 high
+- Token estimate: ~90k (approximate)
+- Status: todo
+- Model used: —
+
+### CP-7: Logic lab
+- Goal: A full 2-hour lab on deduction.
+- Acceptance criteria:
+  - Why story, guided examples, 8 levels and a class puzzle
+  - Every level is proven solvable without guessing
+  - Includes a truth table and ladder interlock comparison
+- Recommended model: sonnet-5-5 high
+- Token estimate: ~80k (approximate)
+- Status: todo
+- Model used: —
+
+### CP-8: Prediction lab
+- Goal: Students commit a probability and are scored.
+- Acceptance criteria:
+  - Brier score and calibration chart match hand-worked examples
+  - At least 2 levels where the intuitive guess is wrong
+- Recommended model: opus-5-5 medium
+- Token estimate: ~90k (approximate)
+- Status: todo
+- Model used: —
+
+### CP-9: Noisy sensor engine
+- Goal: Exact Bayesian updates for noisy and stuck sensors.
+- Acceptance criteria:
+  - Matches brute force on small boards, and zero noise matches CP-3
+  - Predicted and simulated fault rates agree within sampling error
+- Recommended model: opus-5-5 high
+- Token estimate: ~80k (approximate)
+- Status: todo
+- Model used: —
+
+### CP-10: Noisy sensor lab
+- Goal: A full 2-hour lab on noise, bias and false alarms.
+- Acceptance criteria:
+  - 8 levels, with a repeat-reading tool
+  - One level where repeating a reading doesn't help
+- Recommended model: opus-5-5 medium
+- Token estimate: ~90k (approximate)
+- Status: todo
+- Model used: —
+
+### CP-11: Algorithms lab
+- Goal: Students write and grade a solver bot in the browser.
+- Acceptance criteria:
+  - An endless loop is stopped and the page recovers
+  - Graded on fixed seeds against random, rule-based and probability bots
+  - A bot can't read hidden faults through the provided view
+- Recommended model: opus-5-5 medium
+- Token estimate: ~100k (approximate)
+- Status: todo
+- Model used: —
+
+### CP-12: Bug museum
+- Goal: Turn the legacy bugs into debugging exercises.
+- Acceptance criteria:
+  - At least 6 exhibits, each with a failing test that passes once fixed
+  - Each links to the original legacy line
+- Recommended model: sonnet-5-5 medium
+- Token estimate: ~80k (approximate)
+- Status: todo
+- Model used: —
+
+### CP-13: Teacher page
+- Goal: Class links, results table and CSV.
+- Acceptance criteria:
+  - 30 sample files load, and edited or broken files are flagged
+  - Script and CSV-formula injection tests pass
+- Recommended model: sonnet-5-5 high
+- Token estimate: ~80k (approximate)
+- Status: todo
+- Model used: —
+
+### CP-14: Teaching pack
+- Goal: Worksheets, answer keys, lesson plans and glossary.
+- Acceptance criteria:
+  - 4 worksheets and keys print on A4, with keys generated from the engine
+  - About 40 BM terms, marked as needing owner review
+- Recommended model: sonnet-5-5 high
+- Token estimate: ~100k (approximate)
+- Status: todo
+- Model used: —
+
+### CP-15: Release preparation
+- Goal: Ready for the owner to merge and publish.
+- Acceptance criteria:
+  - All tests pass, the README is rewritten, and an accessibility check is done
+  - Pages workflow is prepared but not enabled
+- Recommended model: sonnet-5-5 medium (haiku-5-5 for lint)
+- Token estimate: ~70k (approximate)
+- Status: todo
+- Model used: —
+
+## Model and token summary (approximate)
+
+| Task | Recommended model | Token estimate |
+|---|---|---|
+| CP-1 | opus-5-5 medium | 60k |
+| CP-2 | sonnet-5-5 medium | 50k |
+| CP-3 | opus-5-5 high | 90k |
+| CP-4 | opus-5-5 medium | 70k |
+| CP-5 | sonnet-5-5 high | 110k |
+| CP-6 | sonnet-5-5 high | 90k |
+| CP-7 | sonnet-5-5 high | 80k |
+| CP-8 | opus-5-5 medium | 90k |
+| CP-9 | opus-5-5 high | 80k |
+| CP-10 | opus-5-5 medium | 90k |
+| CP-11 | opus-5-5 medium | 100k |
+| CP-12 | sonnet-5-5 medium | 80k |
+| CP-13 | sonnet-5-5 high | 80k |
+| CP-14 | sonnet-5-5 high | 100k |
+| CP-15 | sonnet-5-5 medium | 70k |
+| **Total** | | **~1.24M** |
