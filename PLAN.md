@@ -40,7 +40,7 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
 - Model used: opus-5-5
 - Results:
   - Pyodide 314.0.8 (Python 3.14.2). Download 13.5 MB raw, 6.4 MB with gzip (`python_stdlib.zip`
-    is already compressed). Whether the final host gzips `.wasm` is not yet checked.
+    is already compressed). GitHub Pages does gzip `.wasm` (checked 2026-12-02), so the first visit is 6.4 MB.
   - Desktop, one machine: no throttle 1.3-1.5 s (repeat starts) and 2.2-5.7 s (fresh page loads);
     5 Mbps 11.7-16.1 s; 2 Mbps 27.3 s. No offline cache yet, so every visit downloads again.
   - Not measured: a real phone, or college Wi-Fi with a whole class loading at once.
@@ -229,7 +229,15 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
 - Model used: opus-5-5
 - Results:
   - 264 tests pass. Offline reload with the server off, keyboard play and contrast checked. README, NOTICE and a hand-started Pages workflow are ready; Pages is not enabled and nothing is pushed.
-  - Not tested: a real phone, a screen reader, Firefox or Safari, the GitHub workflow, whether GitHub Pages compresses .wasm, and use with real students.
+  - Not tested: a real phone, a screen reader, Firefox or Safari, and use with real students.
+
+### After release (2026-12-02)
+- PR 1 merged into `main` (`76ca5db`). Pages switched on with GitHub Actions as the source; the first hand-started run passed its tests on Linux and deployed.
+- Live at https://salbotics.uk/Py-Minesweeper/ (the account's custom domain applies; the github.io address redirects there). HTTPS is enforced.
+- Checked live: Python ready, labs, Bug museum and Teacher page open with no console errors, offline copy installs, `.wasm` arrives gzipped (9.6 MB to 3.6 MB), first visit about 6.4 MB.
+- Shares an origin with salbotics.uk: if that site ever adds logins or private browser data, move FaultField to its own subdomain first.
+- The workflow's pinned actions target Node.js 20, which GitHub has deprecated; update the action versions before they stop working.
+- Still open: owner review of the BM glossary, a real-phone test.
 
 ## Model and token summary (approximate)
 

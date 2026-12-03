@@ -2,6 +2,8 @@
 
 **Find hidden faults from limited readings.** Engineering study labs for polytechnic, diploma and first-year students, built on the logic of Minesweeper. They run in a browser with nothing to install.
 
+**Try it: https://salbotics.uk/Py-Minesweeper/**
+
 A plant has stations you can't see inside. Each opened station has a sensor that counts the faults touching it. Which station do you open next?
 
 | Lab | Students learn | Fits |
@@ -20,7 +22,7 @@ There is also **Free play**, the classic game, with hints that explain themselve
 - **No accounts and no server.** Students save a result file and send it the usual way. The Teacher page replays the answers, shows a class table and exports CSV, all in your own browser.
 - **Paper too.** Each lab has an A4 lesson plan, worksheet and answer key in [`web/teach`](web/teach). Each lab is one 2-hour session, or two halves.
 - **Good for practice and coursework, not exams.** The checks catch edits and wrong scores, but a student who studies the program could make a convincing file. Student code isn't re-run on the Teacher page.
-- **Open the link before class.** The first visit downloads about 6.4 MB if the web host compresses files, and up to 13.5 MB if not. After that the published site works offline.
+- **Open the link before class.** The first visit downloads about 6.4 MB. After that the site works offline.
 - The Bahasa Melayu terms in the glossary are a draft. Please check them before use.
 
 ## Run it on your computer
@@ -65,7 +67,7 @@ Student code runs in a separate worker on the student's own device and is stoppe
 
 ## Publish
 
-`.github/workflows/pages.yml` is ready but runs only when you start it by hand, after switching on Pages for GitHub Actions.
+The site is published with GitHub Pages by `.github/workflows/pages.yml`. It runs the tests, builds `site/` and deploys it. It runs only when started by hand (Actions → Publish site → Run workflow), so changes on `main` go live only after you start it. A host that doesn't compress files would make the first visit up to 13.5 MB.
 
 ## Licence
 
