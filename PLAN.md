@@ -236,7 +236,7 @@ Agreed with the owner on 2026-12-01. One checkpoint (CP) per run, then stop and 
 - Live at https://salbotics.uk/Py-Minesweeper/ (the account's custom domain applies; the github.io address redirects there). HTTPS is enforced.
 - Checked live: Python ready, labs, Bug museum and Teacher page open with no console errors, offline copy installs, `.wasm` arrives gzipped (9.6 MB to 3.6 MB), first visit about 6.4 MB.
 - Shares an origin with salbotics.uk: if that site ever adds logins or private browser data, move FaultField to its own subdomain first.
-- The workflow's pinned actions target Node.js 20, which GitHub has deprecated; update the action versions before they stop working.
+- The workflow's actions targeted Node.js 20, which GitHub has deprecated. Fixed 2026-12-03: checkout v7, setup-python v7, upload-pages-artifact v5 and deploy-pages v5 all run on Node 24.
 - Still open: owner review of the BM glossary, a real-phone test.
 
 ## Model and token summary (approximate)
